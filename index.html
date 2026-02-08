@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شؤون موظفين القصر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                DEFAULT: 'var(--primary-color)',
+                light: 'var(--primary-light)',
+                dark: 'var(--primary-dark)',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --primary-color: #4f46e5;
+        --primary-light: #eef2ff;
+        --primary-dark: #3730a3;
+      }
+      
+      body {
+        font-family: "IBM Plex Sans Arabic", sans-serif;
+        background: radial-gradient(circle at top left, #f8fafc, #eff6ff);
+        background-attachment: fixed;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      
+      .dark body {
+        background: radial-gradient(circle at top left, #0f172a, #020617);
+        color: #f8fafc;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Print System Pro */
+      @media screen {
+        .print-header { display: none; }
+      }
+
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 1cm;
+        }
+
+        .no-print, button, input, .sidebar-container, header, nav, aside { 
+          display: none !important; 
+        }
+
+        body, #root, main, .app-container { 
+          margin: 0 !important; 
+          padding: 0 !important; 
+          background: white !important; 
+          color: black !important;
+          width: 100% !important;
+          display: block !important;
+          overflow: visible !important;
+          height: auto !important;
+          direction: rtl !important;
+        }
+
+        main {
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+        }
+
+        .print-header {
+          display: flex !important;
+          justify-content: space-between;
+          align-items: center;
+          padding: 10px 0 20px 0;
+          border-bottom: 2px solid #000;
+          margin-bottom: 30px;
+        }
+
+        .print-header img { width: 70px; height: auto; }
+        .print-header .title-box { text-align: center; }
+        .print-header h1 { font-size: 18pt; font-weight: 800; margin: 0; }
+        .print-header p { font-size: 12pt; margin: 2px 0; font-weight: 600; }
+        .print-header .date-box { font-size: 10pt; font-weight: bold; text-align: left; }
+
+        table { 
+          width: 100% !important; 
+          border-collapse: collapse !important; 
+          table-layout: fixed !important;
+          page-break-inside: auto;
+          border: 1px solid #000 !important;
+        }
+
+        thead { display: table-header-group !important; }
+        tr { page-break-inside: avoid !important; page-break-after: auto !important; }
+        th { 
+          background-color: #f3f4f6 !important; 
+          color: #000 !important; 
+          border: 1px solid #000 !important; 
+          padding: 10px 5px !important;
+          font-weight: 800 !important;
+          font-size: 10pt !important;
+          text-align: center !important;
+        }
+        td { 
+          border: 1px solid #000 !important; 
+          padding: 8px 5px !important;
+          font-size: 9pt !important;
+          color: #000 !important;
+          text-align: center !important;
+          word-wrap: break-word !important;
+        }
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react": "https://esm.sh/react@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "xlsx": "https://esm.sh/xlsx@^0.18.5",
+        "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
+        "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <!-- ترويسة الطباعة الرسمية -->
+    <div class="print-header">
+      <div class="date-box">
+        تاريخ التقرير: <br>
+        <span id="pDate"></span>
+      </div>
+      <div class="title-box">
+        <h1>وزارة التربية والتعليم</h1>
+        <p>مديرية التربية والتعليم للواء القصر</p>
+        <p>قسم شؤون الموظفين</p>
+      </div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Ministry_of_Education_Jordan_Logo.png/600px-Ministry_of_Education_Jordan_Logo.png" alt="شعار الوزارة">
+    </div>
+    
+    <script>
+      document.getElementById('pDate').innerText = new Date().toLocaleDateString('ar-EG');
+    </script>
+
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

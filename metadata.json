@@ -1,0 +1,7 @@
+{
+  "name": "HR Administrative Portal with AI Image Editor",
+  "description": "A comprehensive HR management portal featuring administrative tracking for transfers, leaves, and duties, integrated with an advanced Gemini-powered AI image editing tool.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
